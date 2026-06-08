@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import UsernameGate from './components/UsernameGate.jsx';
+import Home from './screens/Home.jsx';
 
-// Placeholder screens — replaced by real implementations in Phases 7–10.
+// Placeholder screens — replaced by real implementations in Phases 8–10.
 const Placeholder = ({ title }) => (
   <section className="p-8">
     <h2 className="text-2xl font-bold text-slate-800">{title}</h2>
@@ -20,7 +21,7 @@ export default function App() {
     <UsernameGate>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Placeholder title="Home" />} />
+          <Route path="/" element={<Home />} />
           <Route path="/quiz/:categoryId" element={<Placeholder title="Quiz" />} />
           <Route path="/results" element={<Placeholder title="Results" />} />
           <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />

@@ -1,0 +1,205 @@
+{
+  "categories": [
+    {
+      "id": "agent-fundamentals",
+      "name": "Agent Fundamentals",
+      "description": "Core concepts behind autonomous and tool-using AI agents.",
+      "questions": [
+        {
+          "id": "af-1",
+          "prompt": "In an agentic system, what is a \"tool\"?",
+          "options": [
+            "A prompt template stored for reuse",
+            "An external function or API the model can invoke to act or fetch information",
+            "A fine-tuned version of the base model",
+            "A larger context window"
+          ],
+          "correctIndex": 1,
+          "explanation": "A tool is an external capability (function/API) the agent can call to take actions or retrieve information beyond its own weights."
+        },
+        {
+          "id": "af-2",
+          "prompt": "What does the \"agent loop\" typically consist of?",
+          "options": [
+            "Train, validate, test",
+            "Observe, decide/act, then feed results back as new observations",
+            "Encode, decode, sample",
+            "Prompt, cache, return"
+          ],
+          "correctIndex": 1,
+          "explanation": "An agent observes state, decides and acts (often via tools), then feeds the result back in as a new observation, repeating until the goal is met."
+        },
+        {
+          "id": "af-3",
+          "prompt": "Why is giving an agent a clear stopping condition important?",
+          "options": [
+            "It reduces the model's parameter count",
+            "It prevents endless loops and runaway tool calls",
+            "It increases the temperature automatically",
+            "It is required to use any tool"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without a stopping condition an agent can loop indefinitely, wasting tokens and money or taking unintended repeated actions."
+        },
+        {
+          "id": "af-4",
+          "prompt": "What is the role of \"memory\" in an agent?",
+          "options": [
+            "It permanently retrains the model after each task",
+            "It persists context or past results so the agent can use them across steps or sessions",
+            "It compresses the model weights",
+            "It disables tool use"
+          ],
+          "correctIndex": 1,
+          "explanation": "Memory lets an agent carry relevant information across steps or sessions, rather than starting from scratch each turn."
+        },
+        {
+          "id": "af-5",
+          "prompt": "Which best describes \"human-in-the-loop\" in agent design?",
+          "options": [
+            "The model trains on human feedback only",
+            "A person reviews or approves certain agent actions before they execute",
+            "Humans write all the tool code",
+            "The agent runs only on weekdays"
+          ],
+          "correctIndex": 1,
+          "explanation": "Human-in-the-loop inserts human review/approval at sensitive steps, balancing autonomy with safety and control."
+        }
+      ]
+    },
+    {
+      "id": "prompt-engineering",
+      "name": "Prompt Engineering",
+      "description": "Techniques for steering model behavior through effective prompting.",
+      "questions": [
+        {
+          "id": "pe-1",
+          "prompt": "What is \"few-shot prompting\"?",
+          "options": [
+            "Prompting with no examples at all",
+            "Including a few worked examples in the prompt to demonstrate the desired pattern",
+            "Reducing the model to a few parameters",
+            "Asking the model only short questions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Few-shot prompting provides a handful of input/output examples so the model infers the desired format and behavior."
+        },
+        {
+          "id": "pe-2",
+          "prompt": "What does \"chain-of-thought\" prompting encourage?",
+          "options": [
+            "The model to answer as fast as possible",
+            "The model to show intermediate reasoning steps before the final answer",
+            "Chaining multiple models together",
+            "Encrypting the prompt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chain-of-thought asks the model to reason step by step, which often improves accuracy on multi-step problems."
+        },
+        {
+          "id": "pe-3",
+          "prompt": "Why is a clear system prompt useful?",
+          "options": [
+            "It sets persistent role, tone, and constraints for the conversation",
+            "It permanently changes the model weights",
+            "It is the only place tools can be defined",
+            "It disables the user message"
+          ],
+          "correctIndex": 0,
+          "explanation": "A system prompt establishes durable instructions—role, tone, rules—that frame how the model responds throughout the conversation."
+        },
+        {
+          "id": "pe-4",
+          "prompt": "What is a common cause of inconsistent outputs across runs?",
+          "options": [
+            "Using a system prompt",
+            "A high temperature / sampling setting introducing randomness",
+            "Providing examples",
+            "Specifying an output format"
+          ],
+          "correctIndex": 1,
+          "explanation": "Higher temperature increases randomness in sampling, producing more variation between runs; lower it for determinism."
+        },
+        {
+          "id": "pe-5",
+          "prompt": "Which technique most directly improves output parseability?",
+          "options": [
+            "Asking for a longer answer",
+            "Specifying an explicit output format (e.g., JSON with named fields)",
+            "Raising the temperature",
+            "Removing all instructions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Explicitly requesting a structured format (like JSON with defined keys) makes outputs predictable and machine-parseable."
+        }
+      ]
+    },
+    {
+      "id": "model-selection",
+      "name": "Model Selection",
+      "description": "Choosing the right model for cost, latency, and capability trade-offs.",
+      "questions": [
+        {
+          "id": "ms-1",
+          "prompt": "When does a smaller, faster model usually make sense?",
+          "options": [
+            "For high-volume, latency-sensitive, well-scoped tasks",
+            "Only for research papers",
+            "Never—always pick the largest model",
+            "Only when offline"
+          ],
+          "correctIndex": 0,
+          "explanation": "Smaller models shine when tasks are simple and well-scoped and you need low latency and cost at high volume."
+        },
+        {
+          "id": "ms-2",
+          "prompt": "What does a larger context window primarily enable?",
+          "options": [
+            "Faster training",
+            "Processing more input (longer documents/history) in a single request",
+            "Lower price per token",
+            "Automatic tool use"
+          ],
+          "correctIndex": 1,
+          "explanation": "A larger context window lets the model take in more tokens at once—useful for long documents or extended conversations."
+        },
+        {
+          "id": "ms-3",
+          "prompt": "Which factor is NOT typically a model-selection trade-off?",
+          "options": [
+            "Latency",
+            "Cost per token",
+            "Capability/quality",
+            "The user's screen resolution"
+          ],
+          "correctIndex": 3,
+          "explanation": "Model selection weighs latency, cost, and capability; screen resolution is unrelated to which model you choose."
+        },
+        {
+          "id": "ms-4",
+          "prompt": "Why might you route different requests to different models?",
+          "options": [
+            "To match each task's difficulty to an appropriately sized model and control cost",
+            "Because models must be alphabetized",
+            "To avoid using prompts",
+            "To disable streaming"
+          ],
+          "correctIndex": 0,
+          "explanation": "Routing (a \"model cascade\") sends easy tasks to cheap models and hard tasks to stronger ones, optimizing cost and quality."
+        },
+        {
+          "id": "ms-5",
+          "prompt": "What is a good first step before optimizing model choice for cost?",
+          "options": [
+            "Delete the system prompt",
+            "Measure the actual quality, latency, and cost on representative tasks",
+            "Always switch to the cheapest model",
+            "Increase temperature to 1.0"
+          ],
+          "correctIndex": 1,
+          "explanation": "You can't optimize what you haven't measured—benchmark quality, latency, and cost on real tasks before changing models."
+        }
+      ]
+    }
+  ]
+}

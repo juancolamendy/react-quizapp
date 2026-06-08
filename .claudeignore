@@ -1,0 +1,26 @@
+# Auto-generated files
+dist/
+build/
+.vite/
+coverage/
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Large binary or media files
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.zip
+
+# Logs
+*.log
+.chat-history/

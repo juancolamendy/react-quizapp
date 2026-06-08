@@ -1,0 +1,16 @@
+{
+  "name": "react-quizapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Development Quiz App — React/Vite SPA + Express mock API",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace client",
+    "server": "npm run start --workspace server",
+    "build": "npm run build --workspace client",
+    "test": "npm run test --workspaces --if-present"
+  }
+}

@@ -1,11 +1,32 @@
-// Placeholder shell — replaced by the routed app in Phase 6.
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import UsernameGate from './components/UsernameGate.jsx';
+
+// Placeholder screens — replaced by real implementations in Phases 7–10.
+const Placeholder = ({ title }) => (
+  <section className="p-8">
+    <h2 className="text-2xl font-bold text-slate-800">{title}</h2>
+    <p className="mt-2 text-slate-500">Coming in a later phase.</p>
+    <nav className="mt-4 flex gap-4 text-sm text-slate-600">
+      <Link to="/">Home</Link>
+      <Link to="/dashboard">Dashboard</Link>
+    </nav>
+  </section>
+);
+
+// React Router v6 route table (SDD §3, FR4). The whole app sits behind the
+// username gate so attempts always have an owner.
 export default function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-800">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold">AI Development Quiz</h1>
-        <p className="mt-2 text-slate-500">Scaffold ready — screens arrive in later phases.</p>
-      </div>
-    </main>
+    <UsernameGate>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Placeholder title="Home" />} />
+          <Route path="/quiz/:categoryId" element={<Placeholder title="Quiz" />} />
+          <Route path="/results" element={<Placeholder title="Results" />} />
+          <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
+          <Route path="*" element={<Placeholder title="Not found" />} />
+        </Routes>
+      </BrowserRouter>
+    </UsernameGate>
   );
 }

@@ -97,7 +97,7 @@ Deliver a React/Vite + Tailwind SPA backed by a read-only Node/Express mock API 
 **Goal:** Home lists categories from the API with loading/error/empty states; selecting one starts a quiz.
 **Size:** S
 **Requirements satisfied:** FR1, FR2, FR3, FR20; SDD §3 UC2, §6 reliability
-**Files affected:** `client/src/screens/Home.jsx`, `client/src/screens/Home.test.jsx`
+**Files affected:** `client/src/pages/Home.jsx`, `client/src/pages/Home.test.jsx`
 **Tasks:**
 - [ ] Write component tests (mock api): renders cards, loading state, error+retry, empty-state; card click navigates to quiz with `categoryId`.
 - [ ] Implement Home using `api.js`.
@@ -110,7 +110,7 @@ Deliver a React/Vite + Tailwind SPA backed by a read-only Node/Express mock API 
 **Goal:** One question at a time, immediate feedback + explanation, "Question N of M", selection required to advance.
 **Size:** M
 **Requirements satisfied:** FR5–FR8; SDD §3 UC2, §8
-**Files affected:** `client/src/screens/Quiz.jsx`, `client/src/components/QuestionCard.jsx`, `client/src/screens/Quiz.test.jsx`
+**Files affected:** `client/src/pages/Quiz.jsx`, `client/src/components/QuestionCard.jsx`, `client/src/pages/Quiz.test.jsx`
 **Tasks:**
 - [ ] Write tests: fetches questions for category; selecting an option shows correct/incorrect + explanation via `scoring`; progress reads "Question N of M"; Next disabled until selection; reaching the end routes to Results with collected answers.
 - [ ] Implement Quiz + QuestionCard using `api.js` and `scoring.js`; debounce rapid clicks.
@@ -123,7 +123,7 @@ Deliver a React/Vite + Tailwind SPA backed by a read-only Node/Express mock API 
 **Goal:** Show score/%/tier, per-question review, persist the attempt, and offer Retake.
 **Size:** M
 **Requirements satisfied:** FR9, FR10, FR11, FR13, FR16; SDD §3 UC2–3, §8, D6
-**Files affected:** `client/src/screens/Results.jsx`, `client/src/screens/Results.test.jsx`
+**Files affected:** `client/src/pages/Results.jsx`, `client/src/pages/Results.test.jsx`
 **Tasks:**
 - [ ] Write tests: computes score/%/tier via `scoring`; saves a snapshotted attempt via `storage` exactly once; renders per-question review (your answer vs correct + explanation); Retake resets and returns to the quiz.
 - [ ] Implement Results using `scoring.js` + `storage.js`.
@@ -136,7 +136,7 @@ Deliver a React/Vite + Tailwind SPA backed by a read-only Node/Express mock API 
 **Goal:** List the current user's attempts and let them open any for review.
 **Size:** S
 **Requirements satisfied:** FR12, FR13, FR15; SDD §3 UC4, D6
-**Files affected:** `client/src/screens/Dashboard.jsx`, `client/src/screens/Dashboard.test.jsx`
+**Files affected:** `client/src/pages/Dashboard.jsx`, `client/src/pages/Dashboard.test.jsx`
 **Tasks:**
 - [ ] Write tests: lists attempts for current username (category, score, %, date), most-recent-first; empty-state when none; opening an attempt shows its review from the stored snapshot (no API call).
 - [ ] Implement Dashboard using `storage.js`.
@@ -168,7 +168,7 @@ Deliver a React/Vite + Tailwind SPA backed by a read-only Node/Express mock API 
 
 | Category | Phases | Rule |
 |----------|--------|------|
-| Must be sequential (spine) | 1 → 6 → 7 → 8 → 9 → 10 | Shell (6) needs scaffold (1); screens (7–10) need the shell; Results (9) needs Quiz (8) output. |
+| Must be sequential (spine) | 1 → 6 → 7 → 8 → 9 → 10 | Shell (6) needs scaffold (1); pages (7–10) need the shell; Results (9) needs Quiz (8) output. |
 | Safe to parallelize | {2,3} backend track ∥ {4,5} frontend-module track, all after Phase 1 | Backend (validator/API) and pure client modules (storage/scoring) share no files. |
 | Needs coordination | 3 ↔ 6,7,8 | They share the §5 API contract. Contract is already defined in the SDD — implement Phase 3 to it, then 6–8 consume it without renegotiation. |
 

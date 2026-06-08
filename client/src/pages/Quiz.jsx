@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import { getQuestions } from '../lib/api.js';
 import { gradeAnswer, scoreAttempt, tierFor } from '../lib/scoring.js';
@@ -34,17 +34,19 @@ export default function Quiz() {
     };
   }, [categoryId]);
 
+  const select = useCallback((optionIndex) => {
+    setSelections((prev) => {
+      if (prev[index] != null) return prev; // lock after first answer (ignores dup clicks)
+      return prev.map((v, i) => (i === index ? optionIndex : v));
+    });
+  }, [index]);
+
   if (status === 'loading') return <p className="p-8 text-slate-500">Loading questions…</p>;
   if (status === 'error') return <p role="alert" className="p-8 text-red-600">Couldn’t load this quiz.</p>;
   if (questions.length === 0) return <p className="p-8 text-slate-500">This category has no questions yet.</p>;
 
   const isLast = index === questions.length - 1;
   const answered = selections[index] != null;
-
-  function select(optionIndex) {
-    if (selections[index] != null) return; // lock after first answer (ignores dup clicks)
-    setSelections((prev) => prev.map((v, i) => (i === index ? optionIndex : v)));
-  }
 
   function buildAttempt() {
     const answers = questions.map((q, i) => ({

@@ -52,7 +52,7 @@ export default function Home() {
             onClick={() => navigate(`/quiz/${c.id}`, { state: { categoryName: c.name } })}
             className="rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm hover:border-slate-400 hover:shadow"
           >
-            <h2 className="text-lg font-semibold text-slate-800">{c.name}</h2>
+            <h2 className="text-xl font-semibold text-slate-800">{c.name}</h2>
             <p className="mt-1 text-sm text-slate-500">{c.description}</p>
             <p className="mt-3 text-xs font-medium text-slate-400">{c.questionCount} questions</p>
           </button>

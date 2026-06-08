@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import UsernameGate from './components/UsernameGate.jsx';
-import Home from './screens/Home.jsx';
-import Quiz from './screens/Quiz.jsx';
-import Results from './screens/Results.jsx';
-import Dashboard from './screens/Dashboard.jsx';
+import Home from './pages/Home.jsx';
+import Quiz from './pages/Quiz.jsx';
+import Results from './pages/Results.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
 // 404 fallback for unknown routes.
 const NotFound = () => (

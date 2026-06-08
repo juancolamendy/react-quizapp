@@ -1,0 +1,5 @@
+---
+- timestamp: "2026-06-08T00:00:00Z"
+- user_prompt: "@client/src/pages/Quiz.jsx:44-47 use useCallback to improve this code"
+- assistant_response_summary: "Wrapped select in useCallback with [index] deps; moved lock check into setSelections functional updater to avoid stale closures and keep callback stable between answers on the same question."
+- files_affected: "client/src/pages/Quiz.jsx, .chat-history/log.md"

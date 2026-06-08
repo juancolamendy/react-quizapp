@@ -49,7 +49,7 @@ export default function Home() {
         {categories.map((c) => (
           <button
             key={c.id}
-            onClick={() => navigate(`/quiz/${c.id}`)}
+            onClick={() => navigate(`/quiz/${c.id}`, { state: { categoryName: c.name } })}
             className="rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm hover:border-slate-400 hover:shadow"
           >
             <h2 className="text-lg font-semibold text-slate-800">{c.name}</h2>

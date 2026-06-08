@@ -173,13 +173,13 @@ Deliver a React/Vite + Tailwind SPA backed by a read-only Node/Express mock API 
 | Needs coordination | 3 ↔ 6,7,8 | They share the §5 API contract. Contract is already defined in the SDD — implement Phase 3 to it, then 6–8 consume it without renegotiation. |
 
 ## TODO List (ordered)
-- [ ] Phase 1: Repo scaffold, tooling & content fixture
-- [ ] Phase 2: Content validation module (HIGH RISK)
-- [ ] Phase 3: Express read-only API (HIGH RISK)
-- [ ] Phase 4: Frontend storage module (HIGH RISK)
-- [ ] Phase 5: Scoring & tier module
-- [ ] Phase 6: App shell — router, API client, username gate
-- [ ] Phase 7: Home screen (category cards)
-- [ ] Phase 8: Quiz screen (feedback + progress)
-- [ ] Phase 9: Results screen (score, tier, review, retake)
-- [ ] Phase 10: Dashboard (attempt history)
+- [x] Phase 1: Repo scaffold, tooling & content fixture
+- [x] Phase 2: Content validation module (HIGH RISK)
+- [x] Phase 3: Express read-only API (HIGH RISK)
+- [x] Phase 4: Frontend storage module (HIGH RISK)
+- [x] Phase 5: Scoring & tier module
+- [x] Phase 6: App shell — router, API client, username gate
+- [x] Phase 7: Home screen (category cards)
+- [x] Phase 8: Quiz screen (feedback + progress)
+- [x] Phase 9: Results screen (score, tier, review, retake)
+- [x] Phase 10: Dashboard (attempt history)
